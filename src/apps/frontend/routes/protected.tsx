@@ -1,12 +1,15 @@
-import React, { useEffect } from 'react';
-import toast from 'react-hot-toast';
-import { Outlet, useNavigate } from 'react-router-dom';
+import React, { useEffect } from "react";
+import toast from "react-hot-toast";
+import { Outlet, useNavigate } from "react-router-dom";
 
-import routes from 'frontend/constants/routes';
-import { useAccountContext, useAuthContext } from 'frontend/contexts';
-import { Dashboard, NotFound } from 'frontend/pages';
-import AppLayout from 'frontend/pages/app-layout/app-layout';
-import { AsyncError } from 'frontend/types';
+import routes from "frontend/constants/routes";
+import { useAccountContext, useAuthContext } from "frontend/contexts";
+import { Dashboard, NotFound } from "frontend/pages";
+import AppLayout from "frontend/pages/app-layout/app-layout";
+import { AsyncError } from "frontend/types";
+
+// ⭐ NEW IMPORT for Task Details
+import TaskDetailPage from "frontend/pages/tasks/task-detail";
 
 const App = () => {
   const { getAccountDetails } = useAccountContext();
@@ -30,11 +33,15 @@ const App = () => {
 
 export const protectedRoutes = [
   {
-    path: '',
+    path: "",
     element: <App />,
     children: [
-      { path: '', element: <Dashboard /> },
-      { path: '*', element: <NotFound /> },
+      { path: "", element: <Dashboard /> },
+
+      // ⭐ ADD THIS ROUTE FOR TASK DETAILS
+      { path: "tasks/:id", element: <TaskDetailPage /> },
+
+      { path: "*", element: <NotFound /> },
     ],
   },
 ];
